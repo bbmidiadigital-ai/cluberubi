@@ -1,7 +1,7 @@
 // Gera os arquivos de identidade consumidos pelo shell (front-end embutido).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { IDENTITY_DIR, ROOT } from "../load.mjs";
+import { FONTS_DIR, IDENTITY_DIR, ROOT } from "../load.mjs";
 import { writeGenerated } from "../write.mjs";
 
 const SHELL = join(ROOT, "apps", "shell");
@@ -55,6 +55,23 @@ export function writeCapacitorConfig({ app, auth, brand }) {
   return writeGenerated(join(SHELL, "capacitor.config.json"), JSON.stringify(config, null, 2) + "\n");
 }
 
+const FONTS_URL = "/brand/fonts";
+
+function fontFaces(fonts) {
+  return fonts
+    .map(
+      (f) => `@font-face {
+  font-family: ${JSON.stringify(f.family)};
+  font-style: ${f.style};
+  font-weight: ${f.weight};
+  font-display: swap;
+  src: url("${FONTS_URL}/${f.file}") format("woff2");
+}
+`,
+    )
+    .join("\n");
+}
+
 export function writeShellBrandCss({ brand }) {
   const palette = (p) =>
     [
@@ -66,12 +83,13 @@ export function writeShellBrandCss({ brand }) {
     ].join("\n");
 
   const css = `/* GERADO por \`npm run configure\` a partir de identity/brand.json — não edite à mão. */
-:root {
+${fontFaces(brand.fonts)}:root {
   color-scheme: light dark;
   --color-primary: ${brand.colors.primary};
   --color-on-primary: ${brand.colors.onPrimary};
 ${palette(brand.colors.light)}
   --font-family: ${brand.fontFamily};
+  --font-family-display: ${brand.fontFamilyDisplay || brand.fontFamily};
   --radius: ${brand.radius};
 }
 
@@ -131,7 +149,11 @@ export function writeShellPublicAssets(identity) {
     theme_color: brand.colors.primary,
     icons: [{ src: "/brand/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }],
   };
+  const fonts = brand.fonts.map((f) =>
+    writeGenerated(join(SHELL, "public", "brand", "fonts", f.file), readFileSync(join(FONTS_DIR, f.file))),
+  );
   return [
+    ...fonts,
     writeGenerated(join(SHELL, "public", "brand", "logo.svg"), logo),
     writeGenerated(join(SHELL, "public", "manifest.webmanifest"), JSON.stringify(manifest, null, 2) + "\n"),
     writeGenerated(join(SHELL, "public", "_headers"), webHeaders(identity)),

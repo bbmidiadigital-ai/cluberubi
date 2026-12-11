@@ -1,7 +1,10 @@
-# CloudFlareFreeApp
+# Clube Rubi
 
-**Template** de app móvel (Android/iOS) em **Capacitor 8 + React + TypeScript** com back-end 100 % no
-**plano gratuito da Cloudflare**. Quem cria um app novo troca só a pasta `identity/`.
+App móvel (Android/iOS) do **Clube Rubi** — Desafio 21 Dias de Lapidação: missões diárias, rubis,
+ranking, conquistas, depoimentos e painel da administradora. Feito em **Capacitor 8 + React +
+TypeScript** com back-end 100 % no **plano gratuito da Cloudflare**, derivado de um template
+(ver `identity/template.json`). A identidade vive em `identity/`; a versão web anterior (Netlify + Supabase,
+login e-mail/senha) é a referência funcional das telas a recriar.
 Estudo completo e fontes: `docs/estudo-01-pesquisa-stack.md`. Guia de uso: `README.md`.
 
 ## Regra nº 0 — repositório derivado do template

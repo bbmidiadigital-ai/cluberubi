@@ -38,6 +38,10 @@ splash, Android e iOS). Arquivos gerados ficam fora do git.
 ### brand.json
 `primary` é a cor da marca; `onPrimary` é a cor de texto/ícone sobre ela. `light`/`dark` definem
 fundo, superfície, texto e borda nos temas claro e escuro.
+- `fontFamily` — pilha de fontes do texto; `fontFamilyDisplay` — dos títulos (vazio = a mesma).
+- `fonts` — fontes embutidas no app (funcionam offline): cada item `{ family, file, weight, style }`
+  aponta para um `.woff2` em `assets/fonts/` (deixe a licença ao lado, ex.: `OFL-*.txt`).
+  `weight` aceita faixa para fontes variáveis (`"200 1000"`).
 
 ### cloudflare.json
 - `accountId` — opcional (pode vir do secret `CLOUDFLARE_ACCOUNT_ID`).

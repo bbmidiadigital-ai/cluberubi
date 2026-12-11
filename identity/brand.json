@@ -1,26 +1,31 @@
 {
   "colors": {
-    "primary": "#F38020",
+    "primary": "#9E1B3F",
     "onPrimary": "#FFFFFF",
     "light": {
-      "background": "#F7F7F8",
-      "surface": "#FFFFFF",
-      "text": "#14161A",
-      "textMuted": "#5C6370",
-      "border": "#E3E5E8"
+      "background": "#FCE9EE",
+      "surface": "#FFFBFA",
+      "text": "#3B1521",
+      "textMuted": "#7A5362",
+      "border": "#F1D4DC"
     },
     "dark": {
-      "background": "#0E1013",
-      "surface": "#171A1F",
-      "text": "#F2F3F5",
-      "textMuted": "#9AA1AC",
-      "border": "#2A2F37"
+      "background": "#1B0A11",
+      "surface": "#2B1520",
+      "text": "#F8E6EA",
+      "textMuted": "#C79AA6",
+      "border": "#4A2531"
     }
   },
   "splashBackground": {
-    "light": "#FFFFFF",
-    "dark": "#0E1013"
+    "light": "#FCE9EE",
+    "dark": "#1B0A11"
   },
-  "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-  "radius": "14px"
+  "fontFamily": "\"Nunito\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "fontFamilyDisplay": "\"Fraunces\", Georgia, \"Times New Roman\", serif",
+  "fonts": [
+    { "family": "Nunito", "file": "nunito.woff2", "weight": "200 1000", "style": "normal" },
+    { "family": "Fraunces", "file": "fraunces.woff2", "weight": "100 900", "style": "normal" }
+  ],
+  "radius": "18px"
 }

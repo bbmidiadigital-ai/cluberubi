@@ -1,12 +1,12 @@
-# CloudFlare Free App
+# Clube Rubi
 
-**Crie o seu próprio app de celular (Android e iPhone) sem programar e com servidor gratuito.**
+**Desafio 21 Dias de Lapidação do Clube Rubi: missões diárias, rubis, ranking e conquistas.**
 
-Este repositório é um *template*: um app completo e pronto, que você copia e personaliza com o seu
-nome, logo, cores e contas. Você não mexe no código. Tudo o que identifica o seu app fica em uma
-única pasta (`identity/`), e um assistente (o **Claude Code**) faz as perguntas e preenche tudo por você.
+App de celular (Android e iPhone) do Clube Rubi, com servidor no plano gratuito da Cloudflare.
+Tudo o que identifica o app (nome, logo, cores, contas) fica na pasta `identity/`; o código veio de
+um template de código aberto, e as seções abaixo são o guia técnico herdado dele.
 
-| O que o app já faz | Como |
+| O que a base do app já faz | Como |
 |---|---|
 | Abre o seu site em tela cheia, como um app de verdade | Basta informar o endereço do site |
 | Login com **Google** e **Apple** | Opcional: o app também pode abrir direto, sem login |
@@ -17,41 +17,20 @@ nome, logo, cores e contas. Você não mexe no código. Tudo o que identifica o 
 
 ---
 
-## Começo rápido: o Claude instala tudo para você
+## Preparar outro computador
 
-Faça só estas quatro coisas à mão. O resto o assistente faz:
-
-1. **Crie uma conta no GitHub, se ainda não tiver:** acesse
-   [github.com/signup](https://github.com/signup), informe e-mail, senha e nome de usuário e confirme
-   o código enviado ao seu e-mail. É grátis, e é nela que o seu app vai ficar guardado.
-2. **Copie o template para a sua conta do GitHub:** entre na sua conta, abra este repositório e
-   clique em **Fork** (detalhes na [etapa C1](#c1-copie-o-template-para-a-sua-conta)).
-
-   ![Página do repositório no GitHub: 1 — Sign in; 2 — botão Fork](docs/imagens/fork-passo-1.png)
-
-3. **Instale o [Visual Studio Code](https://code.visualstudio.com/)**.
-4. **Instale o Claude Code no VS Code:** ícone de **Extensões** (`Ctrl+Shift+X`) › procure
-   **Claude Code** (Anthropic) › **Instalar** › entre com a sua conta Claude.
-
-Depois, no VS Code: **Arquivo › Abrir pasta** › escolha (ou crie) uma pasta vazia, por exemplo
-`Documentos\MeusApps`. Abra o **Claude Code** e cole esta mensagem:
+Instale o [Visual Studio Code](https://code.visualstudio.com/) e a extensão **Claude Code**
+(`Ctrl+Shift+X` › Claude Code › Instalar). Abra uma pasta vazia, abra o Claude Code e cole:
 
 ```text
-Quero criar um app a partir do meu fork do template CloudFlareFreeApp (github.com/HermesSilva/CloudFlareFreeApp).
-Instale o Git se faltar, clone o meu fork nesta pasta e siga as instruções do arquivo
-.claude/skills/preparar-ambiente/SKILL.md do projeto para instalar e configurar todo o resto.
+Instale o Git se faltar, clone github.com/bbmidiadigital-ai/cluberubi nesta pasta e siga as
+instruções do arquivo .claude/skills/preparar-ambiente/SKILL.md do projeto para instalar e
+configurar todo o resto.
 ```
 
-O Claude vai:
-
-- conferir o que falta no seu PC e instalar Git, Node.js, GitHub CLI, Java e as extensões do VS Code,
-  pedindo a sua confirmação uma única vez;
-- pedir que você entre no **GitHub** e na **Cloudflare** pelo navegador (ele nunca pede senhas no chat);
-- baixar o seu projeto, instalar as dependências e testar se está tudo funcionando.
-
-Ao terminar, ele pede para abrir a pasta do projeto no VS Code. Abra o Claude Code de novo e diga
-**"vamos criar o meu app"**: ele faz as perguntas sobre nome, logo, cores e contas e configura tudo
-(etapas C2 a C9 abaixo).
+O Claude confere e instala Git, Node.js, GitHub CLI, Java e as extensões do VS Code, pede que você
+entre no **GitHub** e na **Cloudflare** pelo navegador (nunca pede senhas no chat), instala as
+dependências e testa se está tudo funcionando.
 
 > Quando o Windows mostrar **"Deseja permitir que este aplicativo faça alterações?"**, clique em **Sim**:
 > são os instaladores dos programas.

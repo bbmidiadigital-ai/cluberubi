@@ -1,11 +1,11 @@
 {
-  "accountId": "",
-  "workerName": "cloudflare-free-app",
+  "accountId": "aa00e9e0f112b3b9751b4da2246f9097",
+  "workerName": "clube-rubi",
   "workersDevSubdomain": "",
   "customDomain": "",
   "d1": {
-    "name": "cloudflare-free-app-db",
-    "id": ""
+    "name": "clube-rubi-db",
+    "id": "ae828a19-5462-40d5-af3e-b860323f22a3"
   },
   "extraAllowedOrigins": [],
   "compatibilityDate": "2026-12-01"

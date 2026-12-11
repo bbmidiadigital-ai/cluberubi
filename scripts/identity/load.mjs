@@ -30,12 +30,25 @@ const Palette = z.object({
   border: hexColor,
 });
 
+/** Fonte embutida no app: arquivo .woff2 em identity/assets/fonts/ (licença junto). */
+const FontFace = z.object({
+  family: z.string().trim().min(1),
+  file: z.string().regex(/^[a-z0-9-]+\.woff2$/, "file: nome .woff2 em identity/assets/fonts/"),
+  weight: z.string().regex(/^\d{3,4}( \d{3,4})?$/, "weight: ex. 400 ou 200 1000 (variável)").default("400"),
+  style: z.enum(["normal", "italic"]).default("normal"),
+});
+
 const BrandSchema = z.object({
   colors: z.object({ primary: hexColor, onPrimary: hexColor, light: Palette, dark: Palette }),
   splashBackground: z.object({ light: hexColor, dark: hexColor }),
   fontFamily: z.string().min(1),
+  /** Fonte dos títulos; vazio = mesma de fontFamily. */
+  fontFamilyDisplay: optionalText,
+  fonts: z.array(FontFace).max(8).default([]),
   radius: z.string().regex(/^\d+(px|rem)$/),
 });
+
+export const FONTS_DIR = join(IDENTITY_DIR, "assets", "fonts");
 
 const CloudflareSchema = z.object({
   accountId: optionalText,
@@ -124,6 +137,11 @@ export function loadIdentity() {
   const contact = readJson("contact.json", ContactSchema);
   const content = readJson("content.json", ContentSchema);
   const { mode } = readJson("template.json", TemplateMarkerSchema);
+
+  const missingFonts = brand.fonts.filter((f) => !existsSync(join(FONTS_DIR, f.file))).map((f) => f.file);
+  if (missingFonts.length > 0) {
+    throw new Error(`identity/brand.json inválido:\n  - fonts: arquivo ausente em identity/assets/fonts/: ${missingFonts.join(", ")}`);
+  }
 
   // Em produção o dono é obrigatório: sem ele ninguém recebe os contatos.
   if (mode === "production") {
